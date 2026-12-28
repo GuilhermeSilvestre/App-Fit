@@ -1,8 +1,8 @@
 "use strict";
 
 const CACHE_PREFIX = "ritmo-2027-";
-const CACHE = CACHE_PREFIX + "v4";
-const ASSETS = ["./", "./index.html", "./style.css?v=4", "./app.js?v=4", "./manifest.json", "./icon.png", "./icon-512.png"];
+const CACHE = CACHE_PREFIX + "v6";
+const ASSETS = ["./", "./index.html", "./style.css?v=6", "./app.js?v=4", "./manifest.json", "./icon.png", "./icon-512.png"];
 const SCOPED_ASSETS = new Set(ASSETS.map((asset) => new URL(asset, self.registration.scope).href));
 
 self.addEventListener("install", (event) => {
