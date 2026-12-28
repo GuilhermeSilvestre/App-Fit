@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101512">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Seu peso, a meta de calorias, o cardápio diário e o gasto dos exercícios.">
+  <title>Ritmo 2027</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=4" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 11a5 5 0 0 1 10 0m-5 1 2-3"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-7-4-8 0 4-2 5-2 5 0-5-3-9-5-10 1 4-1 7-2 9-1 1-1 3-1 4a7 7 0 0 0 7 7Z"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><path d="M7 6v12M17 6v12M4 9v6m16-6v6M7 12h10M2 12h2m16 0h2"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m7 21 4-5m1-5 4 5 1 5M7 12l3-4h4l4 4h3m-7-4-2 6"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="16" cy="4" r="2"/><path d="M2 20h5l4-5 5 2v4m0-13 2 4h4m-6-4-5 7m5-7h-5l-3 3H5"/></symbol>
+    <symbol id="i-meal" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m10 0V3c-2 1-3 4-3 7v3h3"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#painel"><img src="icon.png" width="36" height="36" alt=""><span>ritmo<strong>.</strong></span></a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#painel" data-page="painel" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg>Painel</a>
+      <a href="#exercicios" data-page="exercicios"><svg aria-hidden="true"><use href="#i-lift"/></svg>Exercícios</a>
+      <a href="#cardapio" data-page="cardapio"><svg aria-hidden="true"><use href="#i-meal"/></svg>Cardápio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="painel" class="page" aria-labelledby="dashboard-title">
+      <div class="page-heading">
+        <p class="eyebrow">Meta até 31 de março de 2027</p>
+        <h1 id="dashboard-title">Rumo aos 73 kg<span>.</span></h1>
+      </div>
+      <div class="metrics">
+        <article class="card weight-card">
+          <h2 class="metric-label"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span> Peso</h2>
+          <p class="metric-value"><strong>79,0</strong> <span>kg</span></p>
+          <p class="meta-text"><time datetime="2026-12-27">27 de dezembro de 2026</time></p>
+        </article>
+        <article class="card calorie-card">
+          <h2 class="metric-label"><span class="tile"><svg aria-hidden="true"><use href="#i-flame"/></svg></span> Calorias por dia</h2>
+          <p class="metric-value"><strong>2.000</strong> <span>kcal</span></p>
+          <p class="meta-text">Referência inicial para sua rotina.</p>
+          <details>
+            <summary>Como cheguei nesse número</summary>
+            <p>Com 34 anos, 1,80 m e 79 kg, seu gasto em repouso estimado é de 1.750 kcal/dia. Com 4 km de caminhada cinco vezes por semana e um dia a dia pouco ativo fora delas, uso cerca de <b>2.550 kcal/dia</b> como estimativa central de manutenção. As caminhadas já entram nessa conta.</p>
+            <p>De 27/12 a 31/03 são 94 dias. Perder 6 kg nesse período dá cerca de <b>0,45 kg por semana</b> e um déficit teórico de <b>490 kcal/dia</b>. A referência arredondada é de 2.000 kcal/dia.</p>
+            <p><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Equação de Mifflin–St Jeor</a> · <a href="https://www.niddk.nih.gov/bwp" target="_blank" rel="noopener">Planejador do NIDDK</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4035446/" target="_blank" rel="noopener">Limites da estimativa do déficit</a></p>
+          </details>
+        </article>
+      </div>
+      <div class="goal">
+        <div class="goal-label"><strong>Faltam 6,0 kg</strong><span>79,0 → 73,0 kg</span></div>
+      </div>
+    </section>
+
+    <section id="exercicios" class="page" aria-labelledby="exercise-title" hidden>
+      <div class="page-heading">
+        <h1 id="exercise-title">Exercícios<span>.</span></h1>
+        <p>Estimativa de calorias extras em terreno plano, para 79 kg.</p>
+      </div>
+      <div class="exercise-list">
+        <article class="card exercise-card">
+          <span class="tile"><svg aria-hidden="true"><use href="#i-walk"/></svg></span>
+          <div><h2>Caminhada</h2><p>4 km · ritmo moderado a rápido</p></div>
+          <p class="exercise-kcal"><strong>170–220</strong><small>kcal</small></p>
+        </article>
+        <article class="card exercise-card">
+          <span class="tile"><svg aria-hidden="true"><use href="#i-run"/></svg></span>
+          <div><h2>Corrida contínua</h2><p>5 km · cerca de 7 a 9 km/h</p></div>
+          <p class="exercise-kcal"><strong>350–410</strong><small>kcal</small></p>
+        </article>
+        <article class="card exercise-card">
+          <span class="tile"><svg aria-hidden="true"><use href="#i-run"/></svg></span>
+          <div><h2>Trote intercalado</h2><p>5 km · 1 min de trote e 1 min 30 s andando</p></div>
+          <p class="exercise-kcal"><strong>270–330</strong><small>kcal</small></p>
+        </article>
+      </div>
+      <p class="source-line">Se estiver começando a correr, experimente o trote intercalado em trechos mais curtos. <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/" target="_blank" rel="noopener">Guia do NHS</a></p>
+      <p class="source-line">Bases das estimativas: <a href="https://pacompendium.com/walking/" target="_blank" rel="noopener">caminhada</a> e <a href="https://pacompendium.com/running/" target="_blank" rel="noopener">corrida e trote</a>.</p>
+    </section>
+
+    <section id="cardapio" class="page" aria-labelledby="menu-title" hidden>
+      <div class="page-heading">
+        <h1 id="menu-title">Cardápio diário<span>.</span></h1>
+        <p>Calorias estimadas pelas porções abaixo.</p>
+      </div>
+      <div class="meal-list">
+        <article class="card meal-card">
+          <time datetime="07:00">07h</time>
+          <div>
+            <div class="meal-heading"><h2>Café da manhã</h2><span>~125 kcal</span></div>
+            <p class="meal-description">1 copo de leite integral (200 ml).</p>
+          </div>
+        </article>
+        <article class="card meal-card">
+          <time datetime="12:00">12h</time>
+          <div>
+            <div class="meal-heading"><h2>Almoço</h2><span>~525 kcal</span></div>
+            <p class="meal-description">Exemplo de prato: 150 g de arroz cozido, 100 g de feijão, 120 g de frango grelhado, salada e 1 colher de chá de azeite.</p>
+            <p class="meal-note">O valor do seu almoço varia com as porções e o preparo. Pode tomar água junto da refeição. <a href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/digestion/faq-20058348" target="_blank" rel="noopener">Mayo Clinic</a></p>
+          </div>
+        </article>
+        <article class="card meal-card">
+          <span class="meal-hour">14–15h</span>
+          <div>
+            <div class="meal-heading"><h2>Café da tarde</h2><span>~230–270 kcal</span></div>
+            <p class="meal-description">1 pote de iogurte natural integral (170 g) + 1 punhado pequeno de castanhas de caju (15 g). Escolha uma fruta:</p>
+            <ul class="fruit-options">
+              <li><strong>Morangos</strong> (100 g) <span>~230 kcal</span></li>
+              <li><strong>Mamão</strong> (100 g) <span>~245 kcal</span></li>
+              <li><strong>Banana pequena</strong> (70 g) <span>~270 kcal</span></li>
+            </ul>
+            <p class="meal-note">Cada valor já inclui o iogurte e as castanhas.</p>
+          </div>
+        </article>
+        <article class="card meal-card dinner">
+          <span class="meal-hour">18–19h</span>
+          <div>
+            <div class="meal-heading"><h2>Jantar leve</h2><span>~125–200 kcal</span></div>
+            <p class="meal-description">Escolha uma opção.</p>
+          </div>
+          <ol class="dinner-options">
+            <li>
+              <div class="dish-heading"><strong>Mamão, banana e aveia</strong><span>~185 kcal</span></div>
+              <p>120 g de mamão, 80 g de banana e 15 g de aveia. Se acrescentar 50 g de iogurte, conte mais ~35 kcal.</p>
+            </li>
+            <li>
+              <strong>Magic Toast em duas versões</strong>
+              <p>Use 1 porção de 18,3 g da Original (~65 kcal).</p>
+              <div class="toast-option"><div class="dish-heading"><strong>Com patê de atum</strong><span>~135 kcal</span></div><p>40 g de atum em água + 20 g de iogurte natural e limão.</p></div>
+              <div class="toast-option"><div class="dish-heading"><strong>Com manteiga e peito de peru</strong><span>~125 kcal</span></div><p>1 colher de chá de manteiga (5 g) + 1 fatia de peito de peru (20 g).</p></div>
+              <p class="meal-note">Confira o peso na embalagem. O sachê de 9 g tem ~32 kcal. O pacote grande de 110 g tem ~390 kcal antes da cobertura. <a href="https://www.grupomarilan.com.br/produto/lev/torradas/torrada-lev-magic-toast-original-110g-p50" target="_blank" rel="noopener">Rótulo Marilan</a></p>
+            </li>
+            <li>
+              <div class="dish-heading"><strong>Omelete com tomate</strong><span>~200 kcal</span></div>
+              <p>2 ovos, 80 g de tomate, cheiro-verde e 1 colher de chá de azeite.</p>
+            </li>
+          </ol>
+        </article>
+        <aside class="card menu-total">
+          <div class="meal-heading"><h2>Subtotal do exemplo</h2><span>~1.000–1.120 kcal</span></div>
+          <p>Conta uma fruta no lanche e um jantar nas porções-base. Fica bem abaixo das 2.000 kcal de referência. Use os valores para planejar as porções e completar a alimentação do dia.</p>
+        </aside>
+      </div>
+      <p class="source-line">Estimativas com base na <a href="https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener">TACO</a>, na <a href="https://www.tbca.net.br/" target="_blank" rel="noopener">TBCA</a> e nos rótulos de <a href="https://www.itambe.com.br/portal/produto/iogurte-natural-integral-170g" target="_blank" rel="noopener">iogurte</a> e <a href="https://gomesdacosta.com.br/produtos/atum/atum-solido-ao-natural-170g/" target="_blank" rel="noopener">atum</a>.</p>
+    </section>
+  </main>
+  <p id="notice" class="notice" role="status" hidden></p>
+</body>
+</html>
